@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_campaign_performance
+    description: Tabela fato com performance de campanhas de marketing
+    columns:
+      - name: campaign_id
+        description: ID único da campanha
+        tests:
+          - unique
+          - not_null
+      - name: campaign_name
+        description: Nome da campanha
+      - name: platform
+        description: Plataforma da campanha
+      - name: budget
+        description: Orçamento da campanha
+        tests:
+          - not_null
+      - name: total_conversions
+        description: Total de conversões da campanha
+      - name: total_revenue
+        description: Receita total gerada
+      - name: roi
+        description: Retorno sobre investimento (ROI)
+      - name: cost_per_conversion
+        description: Custo por conversão (CPA)

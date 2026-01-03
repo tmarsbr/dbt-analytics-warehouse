@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Dados brutos do S3 carregados no Redshift
+    database: analytics
+    schema: raw
+    tables:
+      - name: campaigns
+        description: Dados de campanhas de marketing
+        columns:
+          - name: campaign_id
+            description: ID único da campanha
+            tests:
+              - unique
+              - not_null
+          - name: campaign_name
+            description: Nome da campanha
+          - name: platform
+            description: Plataforma da campanha (Google Ads, Facebook Ads, etc)
+          - name: budget
+            description: Orçamento da campanha
+          - name: status
+            description: Status da campanha (active, paused, completed)
+            
+      - name: conversions
+        description: Dados de conversões
+        columns:
+          - name: conversion_id
+            description: ID único da conversão
+            tests:
+              - unique
+              - not_null
+          - name: campaign_id
+            description: ID da campanha relacionada
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'campaigns')
+                  field: campaign_id
+          - name: conversion_value
+            description: Valor da conversão

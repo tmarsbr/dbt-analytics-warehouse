@@ -1,0 +1,26 @@
+analytics_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: your-redshift-cluster.region.redshift.amazonaws.com
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5439
+      dbname: analytics
+      schema: public
+      threads: 4
+      keepalives_idle: 240
+      connect_timeout: 10
+      
+    prod:
+      type: redshift
+      host: your-redshift-cluster.region.redshift.amazonaws.com
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5439
+      dbname: analytics
+      schema: public
+      threads: 8
+      keepalives_idle: 240
+      connect_timeout: 10
