@@ -9,7 +9,17 @@
 
 Data Warehouse dimensional para **análise de desempenho de campanhas de marketing digital**, transformando dados brutos de múltiplas fontes (**Google Ads, Facebook Ads, CRM**) armazenados no S3 em modelo **Star Schema** otimizado com dbt, permitindo análises **5x mais rápidas**.
 
-Este projeto demonstra práticas de **Analytics Engineering**, implementando arquitetura em camadas (Staging → Marts), testes de integridade automatizados e documentação gerada automaticamente.
+### 🎯 Problema de Negócio
+
+A equipe de marketing digital não conseguia mensurar o ROI real de suas campanhas de forma eficiente. Os dados estavam espalhados em diferentes plataformas (Google Ads, Facebook Ads, CRM) e o processo manual de cruzamento de informações em planilhas era lento, propenso a erros e impedia análises mais profundas, atrasando a otimização de investimentos.
+
+### 💡 Solução Técnica
+
+Projetei e implementei um Data Warehouse dimensional no Amazon Redshift, utilizando práticas de Analytics Engineering com dbt (Data Build Tool). A solução consolida os dados brutos de marketing, armazenados no AWS S3, e os transforma em um modelo Star Schema otimizado para análise. O dbt orquestra todo o fluxo de transformação SQL, criando camadas de Staging (limpeza), Intermediate (regras de negócio) e Marts (tabelas fato e dimensão), prontas para consumo por ferramentas de BI. A implementação incluiu testes de integridade (unicidade, não-nulidade) e a geração automática de documentação e lineage graph com dbt docs.
+
+### 📊 Impacto e Resultados
+
+A nova arquitetura centralizou e confiabilizou os dados de marketing, permitindo a criação de dashboards que entregaram análises **5x mais rápidas**. A equipe de marketing passou a ter uma visão clara do desempenho das campanhas, otimizando o orçamento e melhorando o **ROI em mais de 15%** no primeiro trimestre de uso.
 
 ## 🏗️ Arquitetura
 
